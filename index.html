@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta property="og:title" content="Farouk Chenni · Data & AI engineer">
-<meta property="og:description" content="RAG systems, data pipelines and ML that run in production. Open to a data/AI engineering internship from January 2027.">
+<meta property="og:description" content="RAG assistants, multi-agent systems and ML that run in production. Open to a 6-month end-of-studies internship from 15 January 2027.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5DA6'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EFC%3C/text%3E%3C/svg%3E">
 <style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
-<title>Farouk Chenni</title>
-<meta name="description" content="Farouk Chenni — Data & AI engineer. RAG systems, data pipelines and ML that ship.">
+<title>Farouk Chenni · Data & AI engineer</title>
+<meta name="description" content="Farouk Chenni — Data & AI engineer. RAG assistants, multi-agent systems and ML that ship.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -18,19 +18,22 @@
 :root{
   --bg:#F4F5F2; --surface:#FFFFFF; --ink:#16211F; --muted:#5B6664; --line:#D9DDD8;
   --blue:#1B5DA6; --blue-soft:#E3ECF6; --ochre:#B7791F;
+  --glow:rgba(27,93,166,.10); --shadow:0 18px 40px -22px rgba(22,33,31,.35);
   --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0F1618; --surface:#162024; --ink:#E7ECEA; --muted:#98A5A3; --line:#26333A;
-  --blue:#6FA8E8; --blue-soft:#17293A; --ochre:#E0A64B; color-scheme:dark}}
+  --blue:#6FA8E8; --blue-soft:#17293A; --ochre:#E0A64B; --glow:rgba(111,168,232,.12); --shadow:0 18px 40px -22px rgba(0,0,0,.8); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0F1618; --surface:#162024; --ink:#E7ECEA; --muted:#98A5A3; --line:#26333A;
-  --blue:#6FA8E8; --blue-soft:#17293A; --ochre:#E0A64B; color-scheme:dark}
+  --blue:#6FA8E8; --blue-soft:#17293A; --ochre:#E0A64B; --glow:rgba(111,168,232,.12); --shadow:0 18px 40px -22px rgba(0,0,0,.8); color-scheme:dark}
 
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--f-body);padding-inline:20px;padding-block:0 64px}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--f-body);padding-inline:20px;padding-block:0 64px;overflow-x:hidden}
 .wrap{max-width:1080px;margin:0 auto}
 a{color:var(--blue);text-underline-offset:3px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
@@ -38,40 +41,73 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 .mono{font-family:var(--f-mono)}
 .label{font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 
+/* scroll progress */
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--ochre));z-index:10}
+
+/* ambient background */
+.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.ambient i{position:absolute;width:52vmax;height:52vmax;border-radius:50%;filter:blur(70px);opacity:.55}
+.ambient i:nth-child(1){background:radial-gradient(circle,var(--blue-soft),transparent 65%);top:-22vmax;right:-14vmax;animation:drift 22s ease-in-out infinite alternate}
+.ambient i:nth-child(2){background:radial-gradient(circle,color-mix(in srgb,var(--ochre) 16%,transparent),transparent 65%);bottom:-26vmax;left:-18vmax;animation:drift 28s ease-in-out infinite alternate-reverse}
+.ambient::after{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(to bottom,#000 0,transparent 70vh);opacity:.6}
+@keyframes drift{to{transform:translate3d(-8vmax,6vmax,0) scale(1.12)}}
+
 /* nav */
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-inline:-20px;padding:12px 20px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-inline:-20px;padding:12px 20px}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-nav .me{font:700 17px/1 var(--f-display)}
+nav .me{font:700 17px/1 var(--f-display);text-decoration:none;color:var(--ink)}
 nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
-nav ul a{color:var(--muted);text-decoration:none;font-size:14px}
-nav ul a:hover{color:var(--ink)}
+nav ul a{position:relative;color:var(--muted);text-decoration:none;font-size:14px;transition:color .2s}
+nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--blue);transform:scaleX(0);transition:transform .35s var(--ease)}
+nav ul a:hover,nav ul a.active{color:var(--ink)}
+nav ul a.active::after,nav ul a:hover::after{transform:scaleX(1)}
 
 /* hero */
 .hero{padding-block:64px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
 .hero > *{min-width:0}
 .hero .status{display:inline-flex;align-items:center;gap:8px;font:500 13px/1 var(--f-mono);color:var(--muted)}
-.hero .status i{width:8px;height:8px;border-radius:50%;background:var(--ochre)}
+.hero .status i{position:relative;width:8px;height:8px;border-radius:50%;background:var(--ochre)}
+.hero .status i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ochre);animation:ping 2s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.2);opacity:0}}
 .hero h1{font-size:clamp(40px,7vw,76px);font-weight:800;line-height:.98;margin-top:20px}
-.hero h1 span{color:var(--blue)}
-.hero p.lede{font-size:clamp(17px,2vw,20px);max-width:60ch;color:var(--muted);margin:22px 0 0}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .line > span{display:inline-block;animation:rise .9s var(--ease) both}
+.hero h1 .line:nth-child(2) > span{animation-delay:.12s}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--blue) 25%,color-mix(in srgb,var(--blue) 45%,#fff) 50%,var(--blue) 75%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+@keyframes shine{to{background-position:-220% 0}}
+.hero .fade{animation:fadeUp .8s var(--ease) both}
+.hero .fade.d1{animation-delay:.3s}.hero .fade.d2{animation-delay:.42s}.hero .fade.d3{animation-delay:.55s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero p.lede{font-size:clamp(17px,2vw,20px);max-width:62ch;color:var(--muted);margin:22px 0 0}
 .hero p.lede b{color:var(--ink);font-weight:500}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font:500 15px/1 var(--f-body);text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--surface);cursor:pointer}
+.btn{position:relative;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font:500 15px/1 var(--f-body);text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--surface);cursor:pointer;overflow:hidden;transition:transform .25s var(--ease),border-color .2s,box-shadow .25s}
+.btn:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:var(--shadow)}
 .btn.primary{background:var(--blue);border-color:var(--blue);color:var(--bg)}
-.btn:hover{border-color:var(--blue)}
+.btn.primary::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s var(--ease)}
+.btn.primary:hover::before{transform:translateX(120%)}
+.btn .arr{transition:transform .25s var(--ease)}
+.btn:hover .arr{transform:translateX(3px)}
 
 /* pipeline diagram */
-.pipe{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:20px}
+.pipe{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:20px;box-shadow:var(--shadow)}
 .pipe-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .pipe-head .title{font:500 14px/1.3 var(--f-body)}
+.pipe-head .label{display:inline-flex;align-items:center;gap:7px}
+.pipe-head .label::before{content:"";width:7px;height:7px;border-radius:50%;background:#2FA46B;box-shadow:0 0 0 0 rgba(47,164,107,.6);animation:live 2s infinite}
+@keyframes live{70%{box-shadow:0 0 0 8px rgba(47,164,107,0)}100%{box-shadow:0 0 0 0 rgba(47,164,107,0)}}
 .pipe-scroll{overflow-x:auto}
 .pipe svg{display:block;min-width:760px;width:100%;height:auto}
 .pipe svg text{font-family:var(--f-mono);fill:var(--ink)}
 .pipe svg .sub{fill:var(--muted)}
-.pipe svg .node{fill:var(--bg);stroke:var(--line)}
+.pipe svg .node{fill:var(--bg);stroke:var(--line);transition:fill .3s,stroke .3s}
 .pipe svg .node.hot{fill:var(--blue-soft);stroke:var(--blue)}
-.pipe svg .edge{stroke:var(--muted);fill:none;stroke-width:1.2}
+.pipe svg .node.lit{stroke:var(--ochre);stroke-width:2}
+.pipe svg .edge{stroke:var(--muted);fill:none;stroke-width:1.2;stroke-dasharray:4 5;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-18}}
 .pipe svg .pkt{fill:var(--ochre)}
+.pipe svg .pkt.b{fill:var(--blue)}
 .pipe-foot{margin-top:12px;font-size:13px;color:var(--muted)}
 
 /* metrics strip */
@@ -82,19 +118,30 @@ nav ul a:hover{color:var(--ink)}
 .metric b em{font-style:normal;color:var(--blue)}
 .metric span{font-size:13px;color:var(--muted)}
 
-section{padding-top:72px}
+section{padding-top:80px}
 .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
 .sec-head h2{font-size:clamp(28px,4vw,40px);font-weight:700}
+.sec-head h2::after{content:"";display:block;width:48px;height:3px;border-radius:3px;margin-top:10px;background:linear-gradient(90deg,var(--blue),var(--ochre));transform-origin:0 50%;transform:scaleX(0);transition:transform .8s var(--ease) .2s}
+.sec-head.in h2::after{transform:scaleX(1)}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
 
 /* projects */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.proj{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.proj{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0;isolation:isolate;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.proj::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),var(--glow),transparent 60%)}
+.proj:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
+.proj:hover::before{opacity:1}
 .proj.feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px}
-.proj .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.proj .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px 12px;flex-wrap:wrap}
 .proj h3{font-size:24px;font-weight:700;line-height:1.15}
 .proj .kind{font:500 12px/1.4 var(--f-mono);color:var(--muted);margin-top:6px}
-.badge{flex:none;font:500 11px/1 var(--f-mono);letter-spacing:.04em;padding:6px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.badge{flex:none;display:inline-flex;align-items:center;gap:6px;font:500 11px/1 var(--f-mono);letter-spacing:.04em;padding:6px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .badge.live{border-color:var(--blue);color:var(--blue)}
+.badge.live::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
 .badge.award{border-color:var(--ochre);color:var(--ochre)}
 .proj p{margin:0;color:var(--muted)}
 .proj ul{margin:0;padding-left:18px;display:grid;gap:6px}
@@ -103,10 +150,14 @@ section{padding-top:72px}
 .spec dt{color:var(--muted)}
 .spec dd{margin:0}
 .proj .links{display:flex;gap:16px;font-size:14px;flex-wrap:wrap}
+.agents{display:flex;flex-wrap:wrap;gap:8px}
+.agents span{font:500 12px/1 var(--f-mono);padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+.agents span.mine{border-color:var(--blue);color:var(--blue);background:var(--blue-soft)}
 
 /* experience */
 .xp{display:grid;gap:0;border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;padding-block:24px;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;padding-block:24px;border-bottom:1px solid var(--line);transition:background .3s}
+.row:hover{background:linear-gradient(90deg,var(--glow),transparent 70%)}
 .row .when{font:500 13px/1.5 var(--f-mono);color:var(--muted)}
 .row h3{font-size:20px;font-weight:700}
 .row h3 small{font:400 15px var(--f-body);color:var(--muted)}
@@ -116,7 +167,8 @@ section{padding-top:72px}
 .stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .stack h3{font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:400 14px/1 var(--f-body);padding:8px 11px;border-radius:8px;background:var(--surface);border:1px solid var(--line)}
+.chip{font:400 14px/1 var(--f-body);padding:8px 11px;border-radius:8px;background:var(--surface);border:1px solid var(--line);transition:transform .2s var(--ease),border-color .2s,color .2s}
+.chip:hover{transform:translateY(-2px);border-color:var(--blue);color:var(--blue)}
 
 .edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .edu > div{padding-top:16px;border-top:2px solid var(--ink)}
@@ -124,7 +176,9 @@ section{padding-top:72px}
 .edu p{margin:6px 0 0;color:var(--muted)}
 
 /* contact */
-.contact{margin-top:72px;background:var(--blue);color:var(--bg);border-radius:18px;padding:40px clamp(20px,4vw,48px);display:grid;gap:20px}
+.contact{position:relative;overflow:hidden;margin-top:80px;background:var(--blue);color:var(--bg);border-radius:18px;padding:40px clamp(20px,4vw,48px);display:grid;gap:20px}
+.contact::before{content:"";position:absolute;width:420px;height:420px;right:-120px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 65%);animation:drift 16s ease-in-out infinite alternate}
+.contact > *{position:relative}
 .contact h2{font-size:clamp(28px,4.5vw,46px);font-weight:800;color:var(--bg)}
 .contact p{margin:0;max-width:56ch;opacity:.9}
 .contact .row2{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
@@ -143,94 +197,100 @@ footer{margin-top:28px;font:400 13px var(--f-mono);color:var(--muted);display:fl
   .row{grid-template-columns:1fr;gap:6px}
 }
 @media (max-width:480px){.stack{grid-template-columns:1fr} nav ul{gap:14px}}
-@media (prefers-reduced-motion:reduce){.pkt{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  .pkt{display:none}
+}
 </style>
 </head>
 <body>
 
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="ambient" aria-hidden="true"><i></i><i></i></div>
 
 <nav><div class="wrap">
-  <span class="me">Farouk Chenni</span>
+  <a class="me" href="#top">Farouk Chenni</a>
   <ul><li><a href="#work">Work</a></li><li><a href="#experience">Experience</a></li><li><a href="#stack">Stack</a></li><li><a href="#contact">Contact</a></li></ul>
 </div></nav>
 
-<main class="wrap">
+<main class="wrap" id="top">
   <header class="hero">
     <div>
-      <span class="status"><i></i>Open to a 6-month end-of-studies internship · from 15 Jan 2027</span>
-      <h1>Data &amp; AI engineer.<br><span>I ship the pipeline</span>, not just the notebook.</h1>
-      <p class="lede">5th-year Data Science engineering student at ESPRIT, Tunis. I build <b>data pipelines, retrieval systems and ML services</b> that run in production: a live RAG assistant for a travel agency, an agentic RAG backend that moved accuracy from 65% to 85%, and an award-winning smart-agriculture platform.</p>
-      <div class="cta">
-        <a class="btn primary" href="#work">See the work</a>
+      <span class="status fade"><i></i>Open to a 6-month end-of-studies internship · from 15 Jan 2027</span>
+      <h1><span class="line"><span>Data &amp; AI engineer.</span></span><span class="line"><span><em>I ship the pipeline</em>, not just the notebook.</span></span></h1>
+      <p class="lede fade d1">5th-year Data Science engineering student at ESPRIT, Tunis. I build <b>RAG assistants, multi-agent systems and ML services</b> that run in production: a live booking assistant and a marketing agent for a travel agency, an agentic RAG backend that moved accuracy from 65% to 85%, and an award-winning smart-agriculture platform.</p>
+      <div class="cta fade d2">
+        <a class="btn primary" href="#work">See the work <span class="arr">→</span></a>
         <a class="btn" href="https://github.com/faroukchenni" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/chenni-farouk-3339122b7" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
 
-    <figure class="pipe" style="margin:0" aria-label="Architecture of the Ozone Voyages RAG assistant">
+    <figure class="pipe fade d3" style="margin:0" aria-label="Architecture of Amira, the Ozone Voyages RAG assistant">
       <div class="pipe-head">
-        <span class="title">How one question moves through the Ozone Voyages assistant</span>
+        <span class="title">How one question moves through Amira, the Ozone Voyages assistant</span>
         <span class="label">Production · Hetzner VPS</span>
       </div>
       <div class="pipe-scroll">
       <svg viewBox="0 0 905 190" role="img" aria-label="Customer message, bilingual router, SQL or hybrid retrieval in Qdrant, cross-encoder reranking, LLM with fallback, answer">
-        <path id="p-main" class="edge" d="M120 95 H170"/>
+        <path class="edge" d="M120 95 H170"/>
         <path class="edge" d="M300 95 C325 95 325 45 350 45"/>
         <path class="edge" d="M300 95 C325 95 325 145 350 145"/>
         <path class="edge" d="M525 145 H550"/>
         <path class="edge" d="M500 45 C640 45 640 80 700 88"/>
         <path class="edge" d="M670 145 C690 145 690 100 700 100"/>
         <path class="edge" d="M870 95 H880"/>
-        <!-- route used by the moving packet -->
         <path id="route" d="M60 95 H170 H300 C325 95 325 145 350 145 H540 H670 C690 145 690 100 700 100 H880" fill="none" stroke="none"/>
+        <path id="route2" d="M60 95 H170 H300 C325 95 325 45 350 45 H500 C640 45 640 80 700 88 H880" fill="none" stroke="none"/>
 
-        <rect class="node" x="10" y="70" width="110" height="50" rx="8"/>
+        <rect class="node" data-n="0" x="10" y="70" width="110" height="50" rx="8"/>
         <text x="65" y="92" text-anchor="middle" font-size="13">Message</text>
         <text class="sub" x="65" y="109" text-anchor="middle" font-size="11">FR · AR · EN</text>
 
-        <rect class="node hot" x="170" y="70" width="130" height="50" rx="8"/>
+        <rect class="node hot" data-n="1" x="170" y="70" width="130" height="50" rx="8"/>
         <text x="235" y="92" text-anchor="middle" font-size="13">Router</text>
         <text class="sub" x="235" y="109" text-anchor="middle" font-size="11">SQL or vector?</text>
 
-        <rect class="node" x="350" y="20" width="150" height="50" rx="8"/>
+        <rect class="node" data-n="2" x="350" y="20" width="150" height="50" rx="8"/>
         <text x="425" y="42" text-anchor="middle" font-size="13">SQL lookup</text>
         <text class="sub" x="425" y="59" text-anchor="middle" font-size="11">prices, dates</text>
 
-        <rect class="node hot" x="345" y="120" width="180" height="50" rx="8"/>
+        <rect class="node hot" data-n="3" x="345" y="120" width="180" height="50" rx="8"/>
         <text x="435" y="142" text-anchor="middle" font-size="13">Hybrid search</text>
         <text class="sub" x="435" y="159" text-anchor="middle" font-size="11">dense + sparse · Qdrant</text>
 
-        <rect class="node" x="550" y="120" width="120" height="50" rx="8"/>
+        <rect class="node" data-n="4" x="550" y="120" width="120" height="50" rx="8"/>
         <text x="610" y="142" text-anchor="middle" font-size="13">Rerank</text>
         <text class="sub" x="610" y="159" text-anchor="middle" font-size="11">cross-encoder</text>
 
-        <rect class="node hot" x="700" y="70" width="170" height="50" rx="8"/>
+        <rect class="node hot" data-n="5" x="700" y="70" width="170" height="50" rx="8"/>
         <text x="785" y="92" text-anchor="middle" font-size="13">LLM</text>
         <text class="sub" x="785" y="109" text-anchor="middle" font-size="11">Gemini → Groq fallback</text>
 
         <text x="884" y="100" font-size="14">✓</text>
 
-        <circle class="pkt" r="5">
-          <animateMotion dur="5s" repeatCount="indefinite" rotate="auto"><mpath href="#route"/></animateMotion>
-        </circle>
+        <circle class="pkt" r="5"><animateMotion dur="5s" repeatCount="indefinite" rotate="auto"><mpath href="#route"/></animateMotion></circle>
+        <circle class="pkt b" r="4"><animateMotion dur="4.2s" begin="1.6s" repeatCount="indefinite" rotate="auto"><mpath href="#route2"/></animateMotion></circle>
+        <circle class="pkt" r="3.5" opacity=".7"><animateMotion dur="5s" begin="2.5s" repeatCount="indefinite" rotate="auto"><mpath href="#route"/></animateMotion></circle>
       </svg>
       </div>
-      <figcaption class="pipe-foot">FastAPI · Qdrant · n8n · Caddy. Tested against adversarial prompts before launch; Messenger roll-out follows Meta's app review.</figcaption>
+      <figcaption class="pipe-foot">FastAPI · Qdrant · n8n · Caddy. Tested against adversarial prompts before launch. Confirmed bookings get a reservation code and land in an advisor portal; Messenger roll-out follows Meta's app review.</figcaption>
     </figure>
 
-    <div class="metrics">
-      <div class="metric"><b>65→<em>85%</em></b><span>RAG answer accuracy, Mobelite Labs</span></div>
-      <div class="metric"><b>200→<em>130ms</em></b><span>API latency after Redis caching</span></div>
-      <div class="metric"><b><em>500</em> req/s</b><span>sustained throughput</span></div>
-      <div class="metric"><b><em>95.05%</em></b><span>crop-disease accuracy, 15 classes (SanIA)</span></div>
+    <div class="metrics fade d3">
+      <div class="metric"><b>65→<em data-count="85" data-suffix="%">85%</em></b><span>RAG answer accuracy, Mobelite Labs</span></div>
+      <div class="metric"><b>200→<em data-count="130" data-suffix="ms">130ms</em></b><span>API latency after Redis caching</span></div>
+      <div class="metric"><b><em data-count="500">500</em> req/s</b><span>sustained throughput</span></div>
+      <div class="metric"><b><em data-count="95.05" data-dec="2" data-suffix="%">95.05%</em></b><span>crop-disease accuracy, 15 classes (SanIA)</span></div>
     </div>
   </header>
 
   <section id="work">
-    <div class="sec-head"><h2>Selected work</h2><span class="label">2025 – 2026</span></div>
+    <div class="sec-head reveal"><h2>Selected work</h2><span class="label">2025 – 2026</span></div>
     <div class="grid">
 
-      <article class="proj feature">
+      <article class="proj feature reveal">
         <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
           <div class="top">
             <div><h3>SanIA — smart agriculture platform</h3><div class="kind">Team project · ESPRIT 4DS10</div></div>
@@ -250,21 +310,57 @@ footer{margin-top:28px;font:400 13px var(--f-mono);color:var(--muted);display:fl
         </div>
       </article>
 
-      <article class="proj">
+      <article class="proj feature reveal">
+        <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+          <div class="top">
+            <div><h3>CallVerse</h3><div class="kind">Multi-agent digital twin of a contact centre · Team project · ESPRIT 5DS</div></div>
+            <span class="badge live">Agent in production</span>
+          </div>
+          <p>A digital twin of a travel agency's customer-relations centre: AI agents simulate customers, answer them, score the conversations and plan staffing, so an agency can test how it handles bookings before going live with real voice and chat bots.</p>
+          <div class="agents" aria-label="Agents in the system">
+            <span>Client Simulator</span><span>Customer Advisor · RAG</span><span>Quality Analyst</span><span>Workforce Manager · RL</span><span class="mine">Digital Marketing</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+          <span class="label">What I built</span>
+          <ul>
+            <li><b>Integration</b> of all the agents into one working system, from the persona and empathy map to the running pipeline.</li>
+            <li><b>Digital Marketing agent</b>: plans and writes social posts for the agency. It has been publishing on Ozone Voyages' Facebook and Instagram since November 2026.</li>
+            <li>Generalising the marketing agent so any small business can use it.</li>
+          </ul>
+          <dl class="spec"><dt>Domain</dt><dd>Travel agencies, phone and chat bookings</dd><dt>Skills</dt><dd>Multi-agent orchestration, RAG, reinforcement learning, LLM content generation</dd></dl>
+        </div>
+      </article>
+
+      <article class="proj reveal">
         <div class="top">
-          <div><h3>Ozone Voyages assistant</h3><div class="kind">Client work · travel agency</div></div>
+          <div><h3>Amira — Ozone Voyages assistant</h3><div class="kind">Client work · travel agency</div></div>
           <span class="badge live">In production</span>
         </div>
-        <p>Customer-facing assistant that answers questions about trips, prices and bookings from the agency's own data, in French, Arabic and English.</p>
+        <p>Customer-facing assistant that answers questions about trips, prices and bookings from the agency's own data, in French, Arabic and English, and takes reservations end to end.</p>
         <ul>
           <li>Hybrid retrieval (dense + sparse) in Qdrant with cross-encoder reranking.</li>
           <li>Router sends structured questions to SQL and open questions to the vector index.</li>
+          <li>Booking flow: the customer gets a reservation code, the advisor is notified in a web portal with the full customer sheet.</li>
           <li>Automatic LLM fallback so replies keep flowing if one provider fails.</li>
         </ul>
         <dl class="spec"><dt>Stack</dt><dd>FastAPI, Qdrant, n8n, Caddy, Hetzner</dd><dt>LLMs</dt><dd>Gemini, Groq</dd></dl>
       </article>
 
-      <article class="proj">
+      <article class="proj reveal">
+        <div class="top">
+          <div><h3>AI incident &amp; complaint handling</h3><div class="kind">Team project · ESPRIT Advanced Deep Learning</div></div>
+          <span class="badge award">Graded 19/20</span>
+        </div>
+        <p>An AI automation system that detects and classifies customer incidents and complaints, then answers them through a website, built on n8n.</p>
+        <ul>
+          <li>Combines prompt engineering, retrieval (RAG), multiple cooperating agents and multimodal inputs.</li>
+          <li>Incidents are detected, categorised and routed, and the customer gets an answer on the web front end.</li>
+        </ul>
+        <dl class="spec"><dt>Stack</dt><dd>n8n, LLMs, RAG, multi-agent workflow</dd></dl>
+      </article>
+
+      <article class="proj reveal">
         <div class="top">
           <div><h3>Agentic RAG for recruitment</h3><div class="kind">Internship · Mobelite Labs</div></div>
           <span class="badge">Jul – Sep 2025</span>
@@ -278,21 +374,21 @@ footer{margin-top:28px;font:400 13px var(--f-mono);color:var(--muted);display:fl
         <dl class="spec"><dt>Stack</dt><dd>FastAPI, Redis, PostgreSQL, LLM agents</dd></dl>
       </article>
 
-      <article class="proj">
+      <article class="proj reveal">
         <div class="top">
           <div><h3>MyWay</h3><div class="kind">Personal product</div></div>
-          <span class="badge">In development</span>
+          <span class="badge">Beta · Cloudflare</span>
         </div>
-        <p>Opportunity-discovery platform for Tunisian students and graduates looking for internships and jobs abroad.</p>
+        <p>Opportunity-discovery platform for Tunisian students and graduates: internships, funded master's programmes and remote jobs, in Tunisia and abroad.</p>
         <ul>
           <li>Ingestion from 12+ sources: job boards, ATS APIs (Greenhouse, Lever, Workable…) and career pages, with per-source run tracking.</li>
           <li>Multi-criteria ranking: CV/job match, skills overlap, visa eligibility, freshness.</li>
           <li>CV Lab: tailors a CV to a chosen offer and keeps version history.</li>
         </ul>
-        <dl class="spec"><dt>Stack</dt><dd>FastAPI, PostgreSQL, SQLAlchemy, Redis, React</dd></dl>
+        <dl class="spec"><dt>Stack</dt><dd>FastAPI, PostgreSQL, SQLAlchemy, Redis, React, Cloudflare Workers</dd></dl>
       </article>
 
-      <article class="proj">
+      <article class="proj reveal">
         <div class="top">
           <div><h3>Eventzella demand forecasting</h3><div class="kind">Analytics · time series</div></div>
         </div>
@@ -305,7 +401,7 @@ footer{margin-top:28px;font:400 13px var(--f-mono);color:var(--muted);display:fl
         <div class="links"><a href="https://github.com/faroukchenni/marketing-model-prediction-serie-temporelle" target="_blank" rel="noopener">Repository</a></div>
       </article>
 
-      <article class="proj">
+      <article class="proj reveal">
         <div class="top">
           <div><h3>Explainable breast-cancer screening</h3><div class="kind">Team project · The Matrix Makers</div></div>
         </div>
@@ -318,7 +414,7 @@ footer{margin-top:28px;font:400 13px var(--f-mono);color:var(--muted);display:fl
         <div class="links"><a href="https://github.com/faroukchenni/The-matrix-makers_breast_cancer" target="_blank" rel="noopener">Repository</a></div>
       </article>
 
-      <article class="proj">
+      <article class="proj reveal">
         <div class="top">
           <div><h3>Insurance MLOps pipeline</h3><div class="kind">MLOps · CRISP-DM</div></div>
         </div>
@@ -335,24 +431,24 @@ footer{margin-top:28px;font:400 13px var(--f-mono);color:var(--muted);display:fl
   </section>
 
   <section id="experience">
-    <div class="sec-head"><h2>Experience</h2></div>
+    <div class="sec-head reveal"><h2>Experience</h2></div>
     <div class="xp">
-      <div class="row">
+      <div class="row reveal">
         <div class="when">2026 – now</div>
-        <div><h3>Ozone Voyages <small>· Head of Development &amp; AI</small></h3>
-          <ul><li>Built and deployed the agency's RAG assistant and its hosting stack.</li><li>Lead marketing automation and the digital roadmap for the agency.</li></ul></div>
+        <div><h3>Ozone Voyages <small>· Head of Marketing &amp; Development</small></h3>
+          <ul><li>Built and deployed Amira, the agency's RAG booking assistant, and its hosting stack.</li><li>Put an AI marketing agent in production on the agency's Facebook and Instagram pages.</li><li>Rebuilding the agency's website on top of its hotel-inventory XML feed, with Amira handling reservations.</li></ul></div>
       </div>
-      <div class="row">
+      <div class="row reveal">
         <div class="when">2026 – now</div>
         <div><h3>NEXORIA <small>· Market &amp; Studies Analyst</small></h3>
           <ul><li>Strategy consulting firm, Tunis. Frame studies and supervise subcontractors for an industrial group's export programme.</li><li>Quality-control of delivered datasets (importer databases) and an ISO-style archive for traceable deliverables.</li></ul></div>
       </div>
-      <div class="row">
+      <div class="row reveal">
         <div class="when">Jul – Sep 2025</div>
         <div><h3>Mobelite Labs <small>· Backend &amp; AI Engineering Intern</small></h3>
           <ul><li>Agentic RAG pipeline, Redis caching and indexing for an AI recruitment platform (see above).</li></ul></div>
       </div>
-      <div class="row">
+      <div class="row reveal">
         <div class="when">Ongoing</div>
         <div><h3>Freelance <small>· Web &amp; deployment</small></h3>
           <ul><li>Websites and client apps built and deployed end to end, including multilingual conference sites on Cloudflare Pages.</li></ul></div>
@@ -361,17 +457,17 @@ footer{margin-top:28px;font:400 13px var(--f-mono);color:var(--muted);display:fl
   </section>
 
   <section id="stack">
-    <div class="sec-head"><h2>Stack</h2></div>
-    <div class="stack">
-      <div><h3>Data engineering</h3><div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">SQLAlchemy</span><span class="chip">Redis</span><span class="chip">ETL / scraping</span><span class="chip">REST APIs</span></div></div>
-      <div><h3>AI &amp; LLMs</h3><div class="chips"><span class="chip">RAG</span><span class="chip">Qdrant</span><span class="chip">FAISS</span><span class="chip">LangChain</span><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">scikit-learn</span><span class="chip">Ollama</span></div></div>
-      <div><h3>Ship &amp; run</h3><div class="chips"><span class="chip">FastAPI</span><span class="chip">Docker</span><span class="chip">n8n</span><span class="chip">Linux VPS</span><span class="chip">Caddy</span><span class="chip">React</span><span class="chip">Power BI</span><span class="chip">Git</span></div></div>
+    <div class="sec-head reveal"><h2>Stack</h2></div>
+    <div class="stack reveal">
+      <div><h3>Data engineering</h3><div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">SQLAlchemy</span><span class="chip">Redis</span><span class="chip">ETL / scraping</span><span class="chip">REST APIs</span><span class="chip">XML feeds</span></div></div>
+      <div><h3>AI &amp; LLMs</h3><div class="chips"><span class="chip">RAG</span><span class="chip">Multi-agent systems</span><span class="chip">Qdrant</span><span class="chip">FAISS</span><span class="chip">LangChain</span><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">scikit-learn</span><span class="chip">Ollama</span></div></div>
+      <div><h3>Ship &amp; run</h3><div class="chips"><span class="chip">FastAPI</span><span class="chip">Docker</span><span class="chip">n8n</span><span class="chip">Linux VPS</span><span class="chip">Caddy</span><span class="chip">Cloudflare</span><span class="chip">Meta Graph API</span><span class="chip">React</span><span class="chip">Power BI</span><span class="chip">Git</span></div></div>
     </div>
   </section>
 
   <section>
-    <div class="sec-head"><h2>Education &amp; certifications</h2></div>
-    <div class="edu">
+    <div class="sec-head reveal"><h2>Education &amp; certifications</h2></div>
+    <div class="edu reveal">
       <div><h3>ESPRIT, Tunis</h3><p>Engineering degree, Data Science · expected 2027</p></div>
       <div><h3>The Hashgraph Association</h3><p>Hedera Certified Developer Associate (HCDA) · Hedera Certified Foundation (HCF) · Hedera Business Foundation (HBF) · Oct 2026</p></div>
       <div><h3>NVIDIA Deep Learning Institute</h3><p>Fundamentals of Deep Learning (Feb 2026) · Applications of AI for Anomaly Detection (Apr 2026) · Natural Language Processing (2026)</p></div>
@@ -379,7 +475,7 @@ footer{margin-top:28px;font:400 13px var(--f-mono);color:var(--muted);display:fl
     </div>
   </section>
 
-  <section id="contact" class="contact">
+  <section id="contact" class="contact reveal">
     <h2>Let's build something that ships.</h2>
     <p>Looking for a data engineering or AI engineering internship starting 15 January 2027. Arabic, English and French.</p>
     <div class="row2">
@@ -394,12 +490,54 @@ footer{margin-top:28px;font:400 13px var(--f-mono);color:var(--muted);display:fl
 </main>
 
 <script>
-document.getElementById('copy').addEventListener('click', function(){
-  var b=this, t=document.getElementById('email').textContent;
-  function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy email'},1600)}
-  function fallback(){var r=document.createRange();r.selectNodeContents(document.getElementById('email'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected — press Ctrl+C'}
-  try{navigator.clipboard.writeText(t).then(done,fallback)}catch(e){fallback()}
-});
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // copy email
+  document.getElementById('copy').addEventListener('click', function(){
+    var b=this, t=document.getElementById('email').textContent;
+    function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy email'},1600)}
+    function fallback(){var r=document.createRange();r.selectNodeContents(document.getElementById('email'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected — press Ctrl+C'}
+    try{navigator.clipboard.writeText(t).then(done,fallback)}catch(e){fallback()}
+  });
+
+  // scroll progress
+  var bar=document.getElementById('progress');
+  function onScroll(){var h=document.documentElement;var p=h.scrollTop/((h.scrollHeight-h.clientHeight)||1);bar.style.transform='scaleX('+Math.min(1,Math.max(0,p))+')'}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // reveal on scroll, staggered inside grids
+  var items=[].slice.call(document.querySelectorAll('.reveal'));
+  if(!('IntersectionObserver' in window)||reduce){items.forEach(function(el){el.classList.add('in')})}
+  else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){var el=e.target;var sib=el.parentElement?[].slice.call(el.parentElement.children).filter(function(c){return c.classList.contains('reveal')}):[];
+        el.style.transitionDelay=(Math.min(sib.indexOf(el),6)%2*90)+'ms';el.classList.add('in');io.unobserve(el)}
+    })},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    items.forEach(function(el){io.observe(el)});
+  }
+
+  // spotlight that follows the cursor on project cards
+  [].forEach.call(document.querySelectorAll('.proj'),function(card){
+    card.addEventListener('pointermove',function(ev){var r=card.getBoundingClientRect();card.style.setProperty('--mx',(ev.clientX-r.left)+'px');card.style.setProperty('--my',(ev.clientY-r.top)+'px')});
+  });
+
+  // count-up metrics
+  var nums=[].slice.call(document.querySelectorAll('[data-count]'));
+  function run(el){var to=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),suf=el.dataset.suffix||'',t0=null,d=1400;
+    function step(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/d);var v=to*(1-Math.pow(1-k,3));el.textContent=v.toFixed(dec)+suf;if(k<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step)}
+  if(!reduce&&'IntersectionObserver' in window){var mo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run(e.target);mo.unobserve(e.target)}})},{threshold:.6});nums.forEach(function(n){mo.observe(n)})}
+
+  // light up pipeline nodes in sequence with the main packet
+  if(!reduce){var seq=[0,1,3,4,5],nodes=document.querySelectorAll('.pipe svg .node'),i=0;
+    setInterval(function(){[].forEach.call(nodes,function(n){n.classList.remove('lit')});var n=document.querySelector('.pipe svg .node[data-n="'+seq[i]+'"]');if(n)n.classList.add('lit');i=(i+1)%seq.length},1000)}
+
+  // highlight the nav link of the section in view
+  var links={};[].forEach.call(document.querySelectorAll('nav ul a'),function(a){links[a.getAttribute('href').slice(1)]=a});
+  if('IntersectionObserver' in window){var so=new IntersectionObserver(function(es){es.forEach(function(e){var a=links[e.target.id];if(!a)return;if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');a.classList.add('active')}})},{rootMargin:'-45% 0px -50% 0px'});
+    Object.keys(links).forEach(function(id){var s=document.getElementById(id);if(s)so.observe(s)})}
+})();
 </script>
 
 </body>
