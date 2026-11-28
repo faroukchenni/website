@@ -298,7 +298,10 @@ footer{margin-top:28px;font:400 13px var(--f-mono);color:var(--muted);display:fl
             <span class="badge award">Best Project 2026</span>
           </div>
           <p>End-to-end precision-farming system: disease detection from leaf photos, a RAG agronomy assistant, automated irrigation and a 3D digital twin of the farm. Selected best project of the Data Science department at ESPRIT's Bal des Projets 2026.</p>
-          <div class="links"><a href="https://github.com/faroukchenni/Esprit-PI-4ds10-2025-2026-sanIA" target="_blank" rel="noopener">Repository</a><a href="https://youtu.be/wEhNvH0TgdU" target="_blank" rel="noopener">Bal des Projets video</a></div>
+          <video class="demo" controls preload="none" playsinline poster="assets/sania-poster.jpg" aria-label="SanIA demo video">
+            <source src="assets/sania-demo.mp4" type="video/mp4">
+          </video>
+          <div class="links"><a href="assets/sania-demo.mp4" target="_blank" rel="noopener">Watch the demo (4 min)</a><a href="https://github.com/faroukchenni/Esprit-PI-4ds10-2025-2026-sanIA" target="_blank" rel="noopener">Repository</a><a href="https://youtu.be/wEhNvH0TgdU" target="_blank" rel="noopener">Bal des Projets video</a></div>
         </div>
         <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
           <span class="label">What I built</span>
@@ -337,6 +340,32 @@ footer{margin-top:28px;font:400 13px var(--f-mono);color:var(--muted);display:fl
         </div>
       </article>
 
+      <article class="proj feature reveal">
+        <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+          <div class="top">
+            <div><h3>Multimodal incident assistant</h3><div class="kind">Team project · ESPRIT Advanced Deep Learning</div></div>
+            <span class="badge award">Graded 19/20</span>
+          </div>
+          <p>A WhatsApp assistant for people in the middle of an incident (road accident, fire, flood, power outage). Users send text, a photo, a voice note or their location; the system replies with short, cautious safety guidance where every recommendation quotes an official source such as GOV.UK, NHS or OSHA.</p>
+          <div class="agents" aria-label="Agents in the workflow">
+            <span>Evidence agent · multimodal</span><span>Action agent · RAG</span><span>Briefing agent</span>
+          </div>
+          <video class="demo" style="aspect-ratio:7/3" controls preload="none" playsinline poster="assets/incident-poster.jpg" aria-label="Incident assistant demo video">
+            <source src="assets/incident-demo.mp4" type="video/mp4">
+          </video>
+          <div class="links"><a href="assets/incident-demo.mp4" target="_blank" rel="noopener">Watch the demo (4 min)</a></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+          <span class="label">How it works</span>
+          <ul>
+            <li><b>Three bounded agents</b> in an n8n workflow: one separates reported facts from what the photo actually shows, one retrieves documents and proposes at most two recommendations, one writes the reply in French, English or Tunisian.</li>
+            <li><b>Grounding checked in code</b>: a recommendation is dropped if its quotation isn't found word for word in the retrieved passage. The reply shows the original quote and source link.</li>
+            <li><b>Fails safe</b>: a deterministic emergency guard keeps urgent cases urgent, and a classifier outage triggers human review instead of a guess.</li>
+          </ul>
+          <dl class="spec"><dt>Models</dt><dd>Gemini Flash-Lite (vision + agents), Gemini embeddings, Whisper large-v3-turbo via Groq</dd><dt>Stack</dt><dd>n8n, Qdrant, WhatsApp Cloud API</dd><dt>Tested</dt><dd>168 successful runs; negation, invalid-quote and provider-failure scenarios</dd></dl>
+        </div>
+      </article>
+
       <article class="proj reveal">
         <div class="top">
           <div><h3>Amira — Ozone Voyages assistant</h3><div class="kind">Client work · travel agency</div></div>
@@ -350,19 +379,6 @@ footer{margin-top:28px;font:400 13px var(--f-mono);color:var(--muted);display:fl
           <li>Automatic LLM fallback so replies keep flowing if one provider fails.</li>
         </ul>
         <dl class="spec"><dt>Stack</dt><dd>FastAPI, Qdrant, n8n, Caddy, Hetzner</dd><dt>LLMs</dt><dd>Gemini, Groq</dd></dl>
-      </article>
-
-      <article class="proj reveal">
-        <div class="top">
-          <div><h3>AI incident &amp; complaint handling</h3><div class="kind">Team project · ESPRIT Advanced Deep Learning</div></div>
-          <span class="badge award">Graded 19/20</span>
-        </div>
-        <p>An AI automation system that detects and classifies customer incidents and complaints, then answers them through a website, built on n8n.</p>
-        <ul>
-          <li>Combines prompt engineering, retrieval (RAG), multiple cooperating agents and multimodal inputs.</li>
-          <li>Incidents are detected, categorised and routed, and the customer gets an answer on the web front end.</li>
-        </ul>
-        <dl class="spec"><dt>Stack</dt><dd>n8n, LLMs, RAG, multi-agent workflow</dd></dl>
       </article>
 
       <article class="proj reveal">
