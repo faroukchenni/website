@@ -343,7 +343,7 @@ footer{margin-top:28px;font:400 13px var(--f-mono);color:var(--muted);display:fl
       <article class="proj feature reveal">
         <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
           <div class="top">
-            <div><h3>Multimodal incident assistant</h3><div class="kind">Team project · ESPRIT Advanced Deep Learning</div></div>
+            <div><h3>Multimodal incident assistant</h3><div class="kind">Built end to end · ESPRIT Advanced Deep Learning</div></div>
             <span class="badge award">Graded 19/20</span>
           </div>
           <p>A WhatsApp assistant for people in the middle of an incident (road accident, fire, flood, power outage). Users send text, a photo, a voice note or their location; the system replies with short, cautious safety guidance where every recommendation quotes an official source such as GOV.UK, NHS or OSHA.</p>
@@ -356,8 +356,9 @@ footer{margin-top:28px;font:400 13px var(--f-mono);color:var(--muted);display:fl
           <div class="links"><a href="assets/incident-demo.mp4" target="_blank" rel="noopener">Watch the demo (4 min)</a></div>
         </div>
         <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
-          <span class="label">How it works</span>
+          <span class="label">What I built</span>
           <ul>
+            <li><b>The whole system</b>, from WhatsApp intake to the final reply.</li>
             <li><b>Three bounded agents</b> in an n8n workflow: one separates reported facts from what the photo actually shows, one retrieves documents and proposes at most two recommendations, one writes the reply in French, English or Tunisian.</li>
             <li><b>Grounding checked in code</b>: a recommendation is dropped if its quotation isn't found word for word in the retrieved passage. The reply shows the original quote and source link.</li>
             <li><b>Fails safe</b>: a deterministic emergency guard keeps urgent cases urgent, and a classifier outage triggers human review instead of a guess.</li>
